@@ -61,6 +61,8 @@ for(const path of htmlFiles('dist')){
  const html=readFileSync(path,'utf8');
  if(!html.includes('data-analytics-choice'))continue;
  assert.match(html,/data-analytics-manage/);
+ assert.doesNotMatch(html,/data-analytics-manage hidden/);
+ assert.match(html,/<noscript><style>\[data-analytics-manage\]\{display:none!important\}<\/style><\/noscript>/);
  assert.match(html,/analytics\.js\?v=2/);
 }
 console.log('Analytics checks passed: consent gating, deny/revoke, stored and blocked choices, sanitized page data, contact/attempt events and no local tracking.');

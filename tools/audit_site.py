@@ -51,7 +51,7 @@ for p in root.rglob('*.html'):
    check(schema.get('breadcrumb',{}).get('@type')=='BreadcrumbList','listing breadcrumb data')
  form_names={a.get('value') for t,a in page.tags if t=='input' and a.get('name')=='form-name'}
  if form_names:
-  if p == root/'site-visit.html':
+  if p == root/'site-visit'/'index.html':
    check(form_names=={'site-visit-booking','site-visit-notification'},'site-visit form registrations')
   else:
    check(len(form_names)==1,'one Netlify form name per page')
@@ -105,6 +105,16 @@ for entry in sitemap.getroot():
  except (ValueError,TypeError):check(False,'missing or invalid sitemap lastmod date')
 check(len(titles)==len(set(titles)),'duplicate sitemap page titles')
 redirects={r['from']:r['to'] for r in config.get('redirects',[])}
+friendly_pages={
+ '/about/':('/about.html','/about'),
+ '/faq/':('/faq.html','/faq'),
+ '/privacy/':('/privacy.html','/privacy'),
+ '/site-visit/':('/site-visit.html','/site-visit'),
+}
+sitemap_urls={node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+for canonical,aliases in friendly_pages.items():
+ check('https://ramrealty.in'+canonical in sitemap_urls,f'friendly URL missing from sitemap: {canonical}')
+ for alias in aliases:check(redirects.get(alias)==canonical,f'legacy URL must redirect to {canonical}: {alias}')
 runtime_redirects={}
 for line in (root/'_redirects').read_text(encoding='utf-8').splitlines():
  line=line.strip()

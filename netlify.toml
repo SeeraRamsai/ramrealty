@@ -5,25 +5,55 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Preserve the existing .html canonical URLs and do not rewrite page links.
+# Use trailing-slash directory URLs as canonicals and redirect legacy page paths.
 [build.processing.html]
   pretty_urls = false
 
 [[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/about"
-  to = "/about.html"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/faq"
-  to = "/faq.html"
+  to = "/faq/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/privacy"
-  to = "/privacy.html"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-visit.html"
+  to = "/site-visit/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-visit"
+  to = "/site-visit/"
   status = 301
   force = true
 

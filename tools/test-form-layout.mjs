@@ -8,7 +8,7 @@ const propertyPages = [
   "dist/vaisakhi-west-winds/index.html",
 ];
 const visitPages = [
-  "dist/site-visit.html",
+  "dist/site-visit/index.html",
   "dist/site-visit-confirmation.html",
   "dist/site-visits-admin.html",
 ];
@@ -45,5 +45,5 @@ for (const pagePath of visitPages) {
   assertInlineStylesMatchAsset(pagePath, "dist/assets/site-visit.css");
 }
 
-assert.match(readFileSync("dist/site-visit.html", "utf8"), /<form class="booking-form"/);
+assert.match(readFileSync("dist/site-visit/index.html", "utf8"), /<form class="booking-form"/);
 console.log("Property enquiry and site-visit form layout styles are consistent across all pages.");

@@ -60,7 +60,6 @@
   });
   panel.querySelector('[data-analytics-reject]').addEventListener('click', () => choose('denied'));
   document.querySelectorAll('[data-analytics-manage]').forEach(button => {
-    button.hidden = false;
     button.addEventListener('click', () => {
       opener = button;
       panel.hidden = false;

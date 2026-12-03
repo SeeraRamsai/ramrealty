@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const booking = readFileSync("dist/site-visit.html", "utf8");
+const booking = readFileSync("dist/site-visit/index.html", "utf8");
 const confirmation = readFileSync("dist/site-visit-confirmation.html", "utf8");
-const privacy = readFileSync("dist/privacy.html", "utf8");
+const privacy = readFileSync("dist/privacy/index.html", "utf8");
 const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 const operations = readFileSync("SITE_VISIT_BOOKINGS.md", "utf8");
 
@@ -27,7 +27,10 @@ assert.match(confirmation, /reminders, visit-day coordination, schedule updates 
 assert.match(confirmation, /data-calendar-status/);
 assert.match(privacy, /site-wide Netlify Blobs store/);
 assert.match(privacy, /private tentative event in the Ram Realty Google Calendar/);
-assert.match(sitemap, /<loc>https:\/\/ramrealty\.in\/site-visit\.html<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/ramrealty\.in\/site-visit\/<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/ramrealty\.in\/about\/<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/ramrealty\.in\/faq\/<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/ramrealty\.in\/privacy\/<\/loc>/);
 assert.match(operations, /WhatsApp updates are still sent manually/);
 assert.match(operations, /SITE_VISIT_ADMIN_TOKEN/);
 assert.match(operations, /Google Calendar/);
@@ -43,7 +46,7 @@ for (const file of [
   "dist/a-square-maple-woods/index.html",
   "dist/utkarsha-capital-towers/index.html",
 ]) {
-  assert.match(readFileSync(file, "utf8"), /href="\/site-visit\.html"/, `${file} must link to booking`);
+  assert.match(readFileSync(file, "utf8"), /href="\/site-visit\/"/, `${file} must link to booking`);
 }
 
 function listFiles(directory, extensions) {

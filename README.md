@@ -12,12 +12,16 @@ A static property website for Ram Realty, featuring a Visakhapatnam property col
 └── dist/
     ├── index.html
     ├── thank-you.html
-    ├── site-visit.html
+    ├── site-visit/
+    │   └── index.html
     ├── site-visit-confirmation.html
     ├── site-visits-admin.html
-    ├── privacy.html
-    ├── about.html
-    ├── faq.html
+    ├── privacy/
+    │   └── index.html
+    ├── about/
+    │   └── index.html
+    ├── faq/
+    │   └── index.html
     ├── robots.txt
     ├── sitemap.xml
     ├── assets/
@@ -36,7 +40,7 @@ A static property website for Ram Realty, featuring a Visakhapatnam property col
 
 `netlify.toml` configures Netlify to publish the `dist` directory.
 
-Canonical redirects are also included in `dist/_redirects` so direct publish-folder deployments retain the `/about`, `/faq` and `/privacy` aliases to their existing `.html` URLs. Keep those rules in agreement with `netlify.toml`; after an authorized release, verify the hosted 301 responses, final 200 destinations and genuine missing-page 404. Sitemap `lastmod` values record meaningful page-content updates, not audit or deployment dates.
+Canonical redirects are also included in `dist/_redirects` so direct publish-folder deployments send legacy `.html` and slashless URLs to the clean trailing-slash URLs. Keep those rules in agreement with `netlify.toml`; after an authorized release, verify the hosted 301 responses, final 200 destinations and genuine missing-page 404. Sitemap `lastmod` values record meaningful page-content updates, not audit or deployment dates.
 
 ## Preview locally
 
@@ -76,7 +80,7 @@ Submissions are stored by Netlify, not written directly into Google Sheets. To u
 
 ## Site-visit bookings
 
-The `/site-visit.html` form posts to a Netlify Function, which saves each booking in the persistent `site-visit-bookings` Netlify Blobs store and creates a tentative, busy-blocking Google Calendar event when credentials are configured. The requested time remains unconfirmed until staff marks it confirmed in `/site-visits-admin.html`. The admin tool uses a server-side token and can confirm, cancel, complete or retry calendar synchronization. WhatsApp booking updates remain manual. See [SITE_VISIT_BOOKINGS.md](./SITE_VISIT_BOOKINGS.md) for the required Google/Netlify setup, secrets and workflow.
+The `/site-visit/` form posts to a Netlify Function, which saves each booking in the persistent `site-visit-bookings` Netlify Blobs store and creates a tentative, busy-blocking Google Calendar event when credentials are configured. The requested time remains unconfirmed until staff marks it confirmed in `/site-visits-admin.html`. The admin tool uses a server-side token and can confirm, cancel, complete or retry calendar synchronization. WhatsApp booking updates remain manual. See [SITE_VISIT_BOOKINGS.md](./SITE_VISIT_BOOKINGS.md) for the required Google/Netlify setup, secrets and workflow.
 
 The project pages include Ram Realty owner-share details, downloadable posters and video walkthroughs. Supplied official brochures and floor/building plans are published under `dist/assets/documents/` and linked from the matching project page. The `/videos/` page contains 12 supplied property clips. Posters load lazily, and each MP4 source is attached only after a visitor presses Play walkthrough. Pricing, area basis, possession/status, charges and RERA details should be reconfirmed against current project records.
 

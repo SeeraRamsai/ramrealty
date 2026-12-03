@@ -155,7 +155,7 @@ async function syncCalendarEvent(booking, env, fetchImpl) {
 async function sendBookingNotification(booking, requestUrl, env, fetchImpl) {
   const siteUrl = env.DEPLOY_PRIME_URL || env.URL ||
     new URL(requestUrl, "https://ramrealty.in").origin;
-  const endpoint = new URL("/site-visit.html", siteUrl);
+  const endpoint = new URL("/site-visit/", siteUrl);
   const notification = await fetchImpl(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },

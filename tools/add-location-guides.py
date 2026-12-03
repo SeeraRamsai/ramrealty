@@ -26,7 +26,7 @@ areas = [
 ]
 links = ' · '.join(f'<a href="/locations/{slug}/">{name}</a>' for slug,name,*_ in areas)
 projects = [('mvv-gv-grand','MVV–GV Grand','Madhuravada'),('vaisakhi-west-winds','Vaisakhi West Winds','Sai Priya Layout, Madhuravada'),('a-square-maple-woods','A Square Maple Woods','Sai Priya Layout, Madhuravada'),('utkarsha-capital-towers','Utkarsha Capital Towers','Bakkannapalem, Madhuravada')]
-shell = (root/'about.html').read_text(encoding='utf8')
+shell = (root/'about'/'index.html').read_text(encoding='utf8')
 for slug, name, alias, heading, intro, advice in areas:
     url = f'https://ramrealty.in/locations/{slug}/'
     title = f'Flats in {name} | Area & Home Search Guide | Ram Realty'
@@ -66,7 +66,7 @@ if 'id="locations"' not in s:
     s = s.replace('  </main>',section+'\n  </main>')
     s = s.replace('<a href="#homes">Explore homes</a>','<a href="#homes">Explore homes</a>\n      <a href="#locations">Locations</a>')
 home.write_text(s,encoding='utf8')
-for p in [root/'about.html',*[root/slug/'index.html' for slug,_,_ in projects]]:
+for p in [root/'about'/'index.html',*[root/slug/'index.html' for slug,_,_ in projects]]:
     s=p.read_text(encoding='utf8')
     if 'aria-label="Locality guides"' not in s:
         s=s.replace('</main>',f'<nav aria-label="Locality guides"><p>Explore area guides: {links}</p></nav>\n</main>')
@@ -77,6 +77,6 @@ for slug,*_ in areas:
     url=f'https://ramrealty.in/locations/{slug}/'
     if url not in s:
         s=s.replace('</urlset>',f'  <url><loc>{url}</loc><lastmod>2026-10-31</lastmod></url>\n</urlset>')
-for url in ['https://ramrealty.in/','https://ramrealty.in/about.html',*[f'https://ramrealty.in/{slug}/' for slug,_,_ in projects]]:
+for url in ['https://ramrealty.in/','https://ramrealty.in/about/',*[f'https://ramrealty.in/{slug}/' for slug,_,_ in projects]]:
     s=re.sub(r'(<loc>'+re.escape(url)+r'</loc><lastmod>)[^<]+',lambda m:m[1]+'2026-10-31',s)
 sitemap.write_text(s,encoding='utf8')

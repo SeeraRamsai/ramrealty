@@ -56,7 +56,10 @@ def fetch(path):
 
 expected = [node.text for node in ET.parse('dist/sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 paths = [urlsplit(url).path for url in expected]
-aliases = {'/about': '/about.html', '/faq': '/faq.html', '/privacy': '/privacy.html',
+aliases = {'/about': '/about/', '/about.html': '/about/',
+           '/faq': '/faq/', '/faq.html': '/faq/',
+           '/privacy': '/privacy/', '/privacy.html': '/privacy/',
+           '/site-visit': '/site-visit/', '/site-visit.html': '/site-visit/',
            '/favicon.ico': '/assets/ram-realty-logo-small.png'}
 extra = ['/robots.txt', '/sitemap.xml', '/health-check-missing-page/', '/thank-you.html', '/404.html',
          '/assets/analytics.js?v=2', '/.netlify/functions/site-visits?health=1']
@@ -91,7 +94,7 @@ for url in expected:
     if any(form.get('name') == 'property-enquiry' for form in forms):
         if 'name="form-name" value="property-enquiry"' not in row['body'] or 'contact_consent' not in row['body']:
             errors.append(path + ': deployed form registration/consent missing')
-    if path == '/site-visit.html':
+    if path == '/site-visit/':
         if not any(form.get('name') == 'site-visit-booking' and
                    form.get('method', '').upper() == 'POST' and
                    form.get('action') == '/.netlify/functions/site-visits' for form in forms):

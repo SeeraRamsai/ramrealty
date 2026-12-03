@@ -1,6 +1,11 @@
-# Keep these existing .html canonicals when deploying dist directly as well as via Git.
+# Keep clean trailing-slash canonicals when deploying dist directly as well as via Git.
 # No catch-all rewrite: missing pages must retain a genuine 404 response.
-/about    /about.html    301!
-/faq      /faq.html      301!
-/privacy  /privacy.html  301!
+/about.html       /about/       301!
+/about            /about/       301!
+/faq.html         /faq/         301!
+/faq              /faq/         301!
+/privacy.html     /privacy/     301!
+/privacy          /privacy/     301!
+/site-visit.html  /site-visit/  301!
+/site-visit       /site-visit/  301!
 /favicon.ico  /assets/ram-realty-logo-small.png  301!

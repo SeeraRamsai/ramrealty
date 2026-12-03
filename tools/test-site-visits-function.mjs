@@ -49,12 +49,12 @@ const fetchImpl = async (input, options = {}) => {
   if (url.hostname === "oauth2.googleapis.com") {
     return Response.json({ access_token: "mock-access-token" });
   }
-  if (url.pathname === "/site-visit.html") {
+  if (url.pathname === "/site-visit/") {
     notificationCalls.push({ url, options });
     if (failNotification) return new Response("<!doctype html>", { status: 200 });
     const receipt = new Response(null, { status: 200 });
     Object.defineProperties(receipt, {
-      url: { value: `${url.origin}/site-visit.html?notification=received` },
+      url: { value: `${url.origin}/site-visit/?notification=received` },
       redirected: { value: true },
     });
     return receipt;
@@ -73,6 +73,8 @@ const handler = createHandler({
   logger: { error: (...args) => loggedErrors.push(args) },
 });
 const baseUrl = "https://ramrealty.test/.netlify/functions/site-visits";
+const futureVisitDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" })
+  .format(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000));
 
 function healthRequest(handlerToCall = handler) {
   return handlerToCall(new Request(`${baseUrl}?health=1`));
@@ -94,7 +96,7 @@ function bookingFields(id, overrides = {}) {
     name: "DEMO ONLY - Sample Visitor",
     phone: "9999999999",
     property: "A Square Maple Woods",
-    visit_date: "2026-11-25",
+    visit_date: futureVisitDate,
     visit_time: "15:00-17:00",
     notes: "DEMO ONLY",
     whatsapp_updates_consent: "yes",
@@ -134,7 +136,7 @@ const notificationFields = new URLSearchParams(notificationCalls[0].options.body
 assert.equal(notificationFields.get("form-name"), "site-visit-notification");
 assert.equal(notificationFields.get("booking_reference"), validId);
 assert.equal(notificationFields.get("property"), "A Square Maple Woods");
-assert.equal(notificationFields.get("visit_date"), "2026-11-25");
+assert.equal(notificationFields.get("visit_date"), futureVisitDate);
 assert.equal(notificationFields.get("visit_time"), "15:00-17:00");
 assert.equal(notificationFields.has("phone"), false);
 assert.equal(notificationFields.has("name"), false);
@@ -144,8 +146,8 @@ assert.equal(calendarCalls[0].options.method, "POST");
 assert.equal(createdEvent.status, "tentative");
 assert.equal(createdEvent.transparency, "opaque");
 assert.equal(createdEvent.start.timeZone, "Asia/Kolkata");
-assert.equal(createdEvent.start.dateTime, "2026-11-25T15:00:00+05:30");
-assert.equal(createdEvent.end.dateTime, "2026-11-25T17:00:00+05:30");
+assert.equal(createdEvent.start.dateTime, `${futureVisitDate}T15:00:00+05:30`);
+assert.equal(createdEvent.end.dateTime, `${futureVisitDate}T17:00:00+05:30`);
 assert.doesNotMatch(JSON.stringify(createdEvent), /9999999999|DEMO ONLY/);
 
 const duplicate = await handler(formRequest(bookingFields(validId)));

@@ -16,7 +16,7 @@ for(const slug of ['mvv-gv-grand','vaisakhi-west-winds','a-square-maple-woods','
  assert.match(html,/<form[^>]*name="property-enquiry"[^>]*method="POST"[^>]*data-netlify="true"[^>]*netlify-honeypot="bot-field"/);
  assert.match(html,/name="form-name" value="property-enquiry"/);
  assert.match(html,/name="contact_consent"/);
- assert.match(html,/href="\/privacy.html"/);
+ assert.match(html,/href="\/privacy\/"/);
  const property=html.match(/name="property" value="([^"]+)"/)[1];
  const button=element();button.disabled=false;
  const data={'form-name':'property-enquiry',property,name:'AUDIT TEST - local only',phone:'9999999999',contact_consent:'yes'};

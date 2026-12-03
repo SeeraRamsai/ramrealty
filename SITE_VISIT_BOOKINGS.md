@@ -1,6 +1,6 @@
 # Site-visit bookings
 
-The public booking page is `/site-visit.html`. It submits to the `site-visits` Netlify Function. The function stores the request in the persistent `site-visit-bookings` Netlify Blobs store and creates a tentative Google Calendar event. The confirmation page makes clear that the requested slot is not confirmed until staff checks availability and confirms it.
+The public booking page is `/site-visit/`. It submits to the `site-visits` Netlify Function. The function stores the request in the persistent `site-visit-bookings` Netlify Blobs store and creates a tentative Google Calendar event. The confirmation page makes clear that the requested slot is not confirmed until staff checks availability and confirms it.
 
 ## Enable database and calendar integration
 
