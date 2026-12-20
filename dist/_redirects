@@ -1,11 +1,16 @@
 # Keep clean trailing-slash canonicals when deploying dist directly as well as via Git.
 # No catch-all rewrite: missing pages must retain a genuine 404 response.
-/about.html       /about/       301!
-/about            /about/       301!
-/faq.html         /faq/         301!
-/faq              /faq/         301!
-/privacy.html     /privacy/     301!
-/privacy          /privacy/     301!
-/site-visit.html  /site-visit/  301!
-/site-visit       /site-visit/  301!
-/favicon.ico  /assets/ram-realty-logo-small.png  301!
+/about.html                 /about/                 301!
+/about                      /about/                 301
+/faq.html                   /faq/                   301!
+/faq                        /faq/                   301
+/privacy.html               /privacy/               301!
+/privacy                    /privacy/               301
+/site-visit.html            /site-visit/            301!
+/site-visit                 /site-visit/            301
+/index.html                 /                       301!
+/mvv-gv-grand.html          /mvv-gv-grand/          301!
+/vaisakhi-west-winds.html   /vaisakhi-west-winds/   301!
+/a-square-maple-woods.html  /a-square-maple-woods/  301!
+/utkarsha-capital-towers.html /utkarsha-capital-towers/ 301!
+/favicon.ico                /assets/ram-realty-logo-small.png 301!
