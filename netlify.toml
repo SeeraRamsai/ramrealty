@@ -13,25 +13,21 @@
   from = "/about.html"
   to = "/about/"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/faq.html"
   to = "/faq/"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/privacy.html"
   to = "/privacy/"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/site-visit.html"
   to = "/site-visit/"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/favicon.ico"

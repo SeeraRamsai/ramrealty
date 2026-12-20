@@ -124,7 +124,7 @@ for line in (root/'_redirects').read_text(encoding='utf-8').splitlines():
  check(len(parts)==3,f'invalid runtime redirect {line}')
  if len(parts)!=3:continue
  start,target,status=parts
- check(status=='301!',f'canonical redirect must be forced and permanent: {start}')
+ check(status in ('301','301!'),f'canonical redirect must be permanent: {start}')
  check(start not in runtime_redirects,f'duplicate runtime redirect {start}')
  runtime_redirects[start]=target
 check(runtime_redirects==redirects,'publish-directory redirects differ from netlify.toml')
