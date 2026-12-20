@@ -106,14 +106,15 @@ for entry in sitemap.getroot():
 check(len(titles)==len(set(titles)),'duplicate sitemap page titles')
 redirects={r['from']:r['to'] for r in config.get('redirects',[])}
 friendly_pages={
- '/about/':('/about.html','/about'),
- '/faq/':('/faq.html','/faq'),
- '/privacy/':('/privacy.html','/privacy'),
- '/site-visit/':('/site-visit.html','/site-visit'),
+ '/about/':('/about.html',),
+ '/faq/':('/faq.html',),
+ '/privacy/':('/privacy.html',),
+ '/site-visit/':('/site-visit.html',),
 }
 sitemap_urls={node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 for canonical,aliases in friendly_pages.items():
  check('https://ramrealty.in'+canonical in sitemap_urls,f'friendly URL missing from sitemap: {canonical}')
+ check(canonical not in redirects,f'canonical URL must not redirect to itself: {canonical}')
  for alias in aliases:check(redirects.get(alias)==canonical,f'legacy URL must redirect to {canonical}: {alias}')
 runtime_redirects={}
 for line in (root/'_redirects').read_text(encoding='utf-8').splitlines():

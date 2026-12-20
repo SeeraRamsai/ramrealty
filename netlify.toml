@@ -15,22 +15,11 @@
   status = 301
   force = true
 
-# Keep these directory aliases non-forced so the canonical directory can serve its index file.
-[[redirects]]
-  from = "/about"
-  to = "/about/"
-  status = 301
-
 [[redirects]]
   from = "/faq.html"
   to = "/faq/"
   status = 301
   force = true
-
-[[redirects]]
-  from = "/faq"
-  to = "/faq/"
-  status = 301
 
 [[redirects]]
   from = "/privacy.html"
@@ -39,20 +28,10 @@
   force = true
 
 [[redirects]]
-  from = "/privacy"
-  to = "/privacy/"
-  status = 301
-
-[[redirects]]
   from = "/site-visit.html"
   to = "/site-visit/"
   status = 301
   force = true
-
-[[redirects]]
-  from = "/site-visit"
-  to = "/site-visit/"
-  status = 301
 
 [[redirects]]
   from = "/favicon.ico"
