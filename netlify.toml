@@ -63,6 +63,36 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mvv-gv-grand.html"
+  to = "/mvv-gv-grand/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vaisakhi-west-winds.html"
+  to = "/vaisakhi-west-winds/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-square-maple-woods.html"
+  to = "/a-square-maple-woods/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/utkarsha-capital-towers.html"
+  to = "/utkarsha-capital-towers/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
