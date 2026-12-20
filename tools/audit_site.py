@@ -105,17 +105,11 @@ for entry in sitemap.getroot():
  except (ValueError,TypeError):check(False,'missing or invalid sitemap lastmod date')
 check(len(titles)==len(set(titles)),'duplicate sitemap page titles')
 redirects={r['from']:r['to'] for r in config.get('redirects',[])}
-friendly_pages={
- '/about/':('/about.html',),
- '/faq/':('/faq.html',),
- '/privacy/':('/privacy.html',),
- '/site-visit/':('/site-visit.html',),
-}
+friendly_pages={'/about/','/faq/','/privacy/','/site-visit/'}
 sitemap_urls={node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-for canonical,aliases in friendly_pages.items():
+for canonical in friendly_pages:
  check('https://ramrealty.in'+canonical in sitemap_urls,f'friendly URL missing from sitemap: {canonical}')
  check(canonical not in redirects,f'canonical URL must not redirect to itself: {canonical}')
- for alias in aliases:check(redirects.get(alias)==canonical,f'legacy URL must redirect to {canonical}: {alias}')
 runtime_redirects={}
 for line in (root/'_redirects').read_text(encoding='utf-8').splitlines():
  line=line.strip()

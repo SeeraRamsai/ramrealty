@@ -10,26 +10,6 @@
   pretty_urls = false
 
 [[redirects]]
-  from = "/about.html"
-  to = "/about/"
-  status = 301
-
-[[redirects]]
-  from = "/faq.html"
-  to = "/faq/"
-  status = 301
-
-[[redirects]]
-  from = "/privacy.html"
-  to = "/privacy/"
-  status = 301
-
-[[redirects]]
-  from = "/site-visit.html"
-  to = "/site-visit/"
-  status = 301
-
-[[redirects]]
   from = "/favicon.ico"
   to = "/assets/ram-realty-logo-small.png"
   status = 301

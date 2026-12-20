@@ -56,10 +56,10 @@ def fetch(path):
 
 expected = [node.text for node in ET.parse('dist/sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 paths = [urlsplit(url).path for url in expected]
-aliases = {'/about': '/about/', '/about.html': '/about/',
-           '/faq': '/faq/', '/faq.html': '/faq/',
-           '/privacy': '/privacy/', '/privacy.html': '/privacy/',
-           '/site-visit': '/site-visit/', '/site-visit.html': '/site-visit/',
+aliases = {'/about': '/about/',
+           '/faq': '/faq/',
+           '/privacy': '/privacy/',
+           '/site-visit': '/site-visit/',
            '/favicon.ico': '/assets/ram-realty-logo-small.png'}
 extra = ['/robots.txt', '/sitemap.xml', '/health-check-missing-page/', '/thank-you.html', '/404.html',
          '/assets/analytics.js?v=2', '/.netlify/functions/site-visits?health=1']
